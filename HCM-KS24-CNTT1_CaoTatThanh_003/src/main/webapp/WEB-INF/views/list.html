@@ -1,0 +1,36 @@
+<form method="get" action="/orders">
+    <input type="text" name="keyword" th:value="${keyword}">
+    <button>Tìm</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>STT</th>
+        <th>Mã</th>
+        <th>Khách</th>
+        <th>Ngày</th>
+        <th>Tiền</th>
+        <th>Trạng thái</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${orders.size() == 0}">
+        <td colspan="7">Không có đơn hàng nào</td>
+    </tr>
+
+    <tr th:each="o, stat : ${orders}">
+        <td th:text="${stat.index + 1}"></td>
+        <td th:text="${o.orderCode}"></td>
+        <td th:text="${o.customerName}"></td>
+        <td th:text="${o.orderDate}"></td>
+        <td th:text="${#numbers.formatDecimal(o.totalAmount, 0, 'COMMA', 2, 'POINT')}"></td>
+        <td th:text="${o.status}"></td>
+        <td>
+            <a th:href="@{'/orders/edit/' + ${o.id}}">Edit</a>
+            <a th:href="@{'/orders/delete/' + ${o.id}}"
+               onclick="return confirm('Xóa nhé?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<a href="/orders/create">Thêm mới</a>

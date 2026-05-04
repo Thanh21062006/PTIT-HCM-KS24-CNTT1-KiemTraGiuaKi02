@@ -1,0 +1,39 @@
+<form th:action="@{/orders/create}" method="post" th:object="${order}">
+    Mã đơn:
+    <input type="text" th:field="*{orderCode}">
+    <span th:errors="*{orderCode}" style="color:red"></span>
+    <br>
+
+    Tên KH:
+    <input type="text" th:field="*{customerName}">
+    <span th:errors="*{customerName}" style="color:red"></span>
+    <br>
+
+    Ngày:
+    <input type="date" th:field="*{orderDate}">
+    <span th:errors="*{orderDate}" style="color:red"></span>
+    <br>
+
+    Tiền:
+    <input type="number" step="0.01" th:field="*{totalAmount}">
+    <span th:errors="*{totalAmount}" style="color:red"></span>
+    <br>
+
+    Trạng thái:
+    <select th:field="*{status}">
+        <option value="">-- Chọn trạng thái --</option>
+        <option value="Chờ xử lý">Chờ xử lý</option>
+        <option value="Đang giao">Đang giao</option>
+        <option value="Hoàn thành">Hoàn thành</option>
+        <option value="Đã hủy">Đã hủy</option>
+    </select>
+
+    <span th:errors="*{status}" style="color:red"></span>
+
+    <br>
+    Note:
+    <textarea th:field="*{note}"></textarea>
+    <span th:errors="*{note}" style="color:red"></span>
+    <br>
+    <button>Lưu</button>
+</form>
